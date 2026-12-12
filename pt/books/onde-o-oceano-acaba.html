@@ -941,13 +941,17 @@ html,body{overflow-x:clip}
     txt.forEach(function(el){ el.style.opacity=(1-cl(p*1.8)).toFixed(3); el.style.transform="translateY("+(-p*60).toFixed(1)+"px)"; });
     surge.forEach(function(el,i){
       var t=el.getBoundingClientRect().top;
-      var q=cl((vh*0.98-t)/(vh*0.28));
+      var q=Math.max(cl((vh*0.98-t)/(vh*0.28)), el._q||0); el._q=q; /* 12/12: o que ja acendeu nao apaga (iPhone ficava escuro) */
       el.style.opacity=q.toFixed(3);
       el.style.transform="translateY("+((1-q)*26).toFixed(1)+"px)";
     });
   }
   addEventListener("scroll",function(){ if(!pend){pend=true;requestAnimationFrame(pinta);} },{passive:true});
   addEventListener("resize",pinta);
+  /* 12/12: rede de seguranca do iPhone, que nem sempre avisa o scroll: recalcula no toque, no load e a cada 400 ms */
+  function pede(){ if(!pend){pend=true;requestAnimationFrame(pinta);} }
+  addEventListener("touchmove",pede,{passive:true}); addEventListener("load",pede); addEventListener("pageshow",pede);
+  setInterval(pede,400);
   pinta();
 })();
 </script>
