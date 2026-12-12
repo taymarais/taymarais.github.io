@@ -17,6 +17,8 @@ bash scripts/monta-site-autora.sh <path-to-this-clone> -o dist/site-autora
 bash scripts/publica-site.sh taymarais dist/site-autora
 ```
 
+🔴 **Every visual change is checked on a phone in BOTH color schemes before it goes live** (12/12/2026: the motion preview painted `#reading-section` black and forgot the `prefers-color-scheme: light` theme, so phones in light mode showed black text on black; three wrong fixes before anyone checked light mode). Check with Playwright `devices["iPhone 13"]` and `color_scheme="light"` and `"dark"`.
+
 `taymarais.github.io` is now the pin image store. Its pages redirect to the domain by a
 hostname-guarded script; `/pins/` is left alone, because 24 published pins depend on those files.
 
