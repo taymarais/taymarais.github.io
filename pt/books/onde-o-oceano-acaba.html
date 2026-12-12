@@ -470,7 +470,54 @@ header{position:sticky!important;top:0;z-index:50;background:var(--bg-deep);
   .revela.ainda-nao{opacity:1;transform:none}
 }
 
-    </style>
+    
+/* PREVIA 11/12: escala de tamanhos em 5 degraus */
+.book-info h1{font-size:clamp(2.2rem,9vw,3.2rem)!important;line-height:1.05}
+.data-lanc{font-family:var(--font-ui);font-size:.875rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin:6px 0 18px}
+.ph-gancho,.capture-hero h2,#sobre-a-autora h2{font-size:clamp(1.3rem,5vw,1.6rem)!important}
+.synopsis,.reading-content{font-size:1.15rem!important}
+#capa-topo .ph-premissa p,#capa-topo .ph-oferta,.capture-hero .offer,.date-line,.ph-ler,#capa-topo .ph-miuda{font-size:.95rem!important}
+.capture-hero .fineprint,.author-note,#pedido .author-note,.rodape p,.rodape a,.btn-social{font-size:.8rem!important}
+.tag,.tropes .tag{font-size:.72rem!important}
+.lang-selector{font-size:.72rem!important}
+.ph-btn,.btn-capsule{font-size:.8rem!important}
+
+/* PREVIA v3 11/12: topo calmo, mockup do livro + uma frase; e-mail so depois do capitulo */
+#capa-topo .ph-premissa,#capa-topo #ph-pedido{display:none!important}
+.topo-frase{font-family:var(--font-reading)!important;font-style:italic;text-transform:none!important;font-variant:normal!important;
+  font-size:clamp(1.25rem,5.4vw,1.7rem)!important;letter-spacing:.2px;color:var(--text-main);margin:18px 0 10px!important}
+@media (max-width:959px){
+ #capa-topo{position:relative;overflow:hidden;justify-content:flex-start!important;padding-top:56px!important;min-height:calc(100svh - 64px)}
+ #capa-topo{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;border:0!important}
+ #capa-topo .topo-mockup{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% bottom;z-index:0}
+ #capa-topo>*:not(.topo-mockup),#capa-topo .ph-porta>*{position:relative;z-index:1}
+ #capa-topo .ph-ler{margin-top:6px}
+}
+@media (min-width:960px){
+ #capa-topo{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;align-content:center;
+   max-width:1180px;margin:0 auto;padding:0 32px!important;min-height:calc(100svh - 64px);column-gap:24px}
+ #capa-topo .topo-mockup{grid-column:2;grid-row:1 / span 4;justify-self:end;height:min(84svh,780px);width:auto;
+   -webkit-mask-image:linear-gradient(to right,transparent 0,#000 28%,#000 82%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 28%,#000 82%,transparent 100%)}
+ #capa-topo>.capa-mv,#capa-topo .ph-porta>*{grid-column:1;justify-self:start;text-align:left;margin-left:0!important;margin-right:0!important}
+ #capa-topo .capa-mv{max-width:480px}
+ .topo-frase{font-size:1.9rem!important}
+}
+
+/* PREVIA motion 11/12: o dedo desce, a camera chega no livro, o escuro fecha, o Adam surge */
+#capa-topo{position:relative;overflow:hidden}
+.topo-mockup{will-change:transform;transform-origin:60% 84%}
+.topo-escuro{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse 70% 55% at 60% 82%,rgba(1,2,4,0) 0,rgba(1,2,4,.55) 55%,#010204 85%)}
+.topo-escuro::after{content:"";position:absolute;inset:0;background:#010204;opacity:var(--fim,0)}
+#capa-topo>.capa-mv,#capa-topo .ph-porta>*{z-index:3}
+.surge{will-change:opacity,transform}
+#capa-topo>.topo-escuro{position:absolute!important;inset:0;z-index:2!important;grid-column:1 / -1}
+@media (prefers-reduced-motion:no-preference){
+ #capa-topo{position:sticky!important;top:var(--topo-h,56px);z-index:1}
+ #reading-section{margin-top:65svh;position:relative;z-index:4;background:#010204;box-shadow:0 -50px 60px 10px #010204,0 0 0 100vmax #010204;clip-path:inset(-140px -100vmax 0 -100vmax)}
+}
+@media (prefers-reduced-motion:reduce){.topo-escuro{display:none}}
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TM5SB21FBH"></script>
 <script>
@@ -547,8 +594,8 @@ header{position:sticky!important;top:0;z-index:50;background:var(--bg-deep);
             </button>
         </header>
 
-        <section id="capa-topo" aria-label="Onde o Oceano Acaba"><div class="capa-mv"><img class="capa-real capa-titulo" src="../../assets/titulo-pt.webp" alt="Onde o Oceano Acaba" width="1650" height="643" fetchpriority="high"></div><div class="ph-porta" style="display:contents">
-            <p class="ph-gancho">Era pra ser apenas uma noite.</p>
+        <section id="capa-topo" aria-label="Onde o Oceano Acaba"><div class="topo-escuro" aria-hidden="true"></div><img class="topo-mockup" src="../../assets/mockup-livro.webp" alt="Onde o Oceano Acaba, o livro impresso" width="780" height="1162"><div class="capa-mv"><img class="capa-real capa-titulo" src="../../assets/titulo-pt.webp" alt="Onde o Oceano Acaba" width="1650" height="643" fetchpriority="high"></div><div class="ph-porta" style="display:contents">
+            <p class="ph-gancho topo-frase">&ldquo;N&atilde;o sabia que estava perdida.&rdquo;</p>
             <div class="ph-premissa"><p>Um ator premiado e uma herdeira francesa que virou estrela do rock se envolvem escondido e não conseguem parar.</p><p>Com o mundo inteiro olhando, nenhum dos dois está pronto para ser visto.</p></div>
             <div class="ph-caixa" id="ph-pedido">
                 <p class="ph-oferta">Os dois primeiros capítulos, pra ler agora.</p>
@@ -617,7 +664,7 @@ header{position:sticky!important;top:0;z-index:50;background:var(--bg-deep);
         <section class="book-hero" id="book-hero">
             
             <div class="book-info">
-                <h1>ONDE O OCEANO ACABA</h1><div class="meta-tags tropes"><span class="tag">Romance de Celebridades</span><span class="tag">Relacionamento Secreto</span><span class="tag">Duplo Ponto de Vista</span><span class="tag">Ele se apaixona primeiro</span><span class="tag">Início de Série (HFN)</span></div>
+                <h1>ONDE O OCEANO ACABA</h1><p class="data-lanc">Lan&ccedil;amento em 14 de janeiro de 2027</p><div class="meta-tags tropes"><span class="tag">Romance de Celebridades</span><span class="tag">Relacionamento Secreto</span><span class="tag">Duplo Ponto de Vista</span><span class="tag">Ele se apaixona primeiro</span><span class="tag">Início de Série (HFN)</span></div>
                 
 
                 
@@ -643,7 +690,7 @@ header{position:sticky!important;top:0;z-index:50;background:var(--bg-deep);
                     <a href="https://www.tiktok.com/@thetaymarais" target="_blank" class="btn-social">TikTok</a>
                     <a href="https://www.pinterest.com/Thetaymarais/" target="_blank" class="btn-social">Pinterest</a>
                     <a href="https://open.spotify.com/user/31jetqqg34tiyhiq2f2dehbtgmuu?si=9511da6218eb4d17" target="_blank" class="btn-social">Spotify</a>
-                    <a href="https://x.com/maraistay" target="_blank" class="btn-social">Twitter</a>
+                    <a href="https://x.com/maraistay" target="_blank" class="btn-social">X</a>
                 </div>
             </div>
         </section><footer class="rodape"><p>© 2026 Tay Marais</p><nav><a href="../../privacy.html">Privacidade</a><a href="../contact.html">Contato</a></nav></footer>
@@ -850,5 +897,43 @@ header{position:sticky!important;top:0;z-index:50;background:var(--bg-deep);
     });
 })();
 </script>
+<script>
+/* PREVIA motion 11/12 */
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var topo=document.getElementById("capa-topo"), img=document.querySelector(".topo-mockup"),
+      esc=document.querySelector(".topo-escuro"),
+      txt=[].slice.call(document.querySelectorAll("#capa-topo .topo-frase, #capa-topo .ph-ler"));
+  var sec=document.getElementById("reading-section");
+  var surge=[];
+  if(sec){
+    surge=[].slice.call(sec.querySelectorAll(".chapter-header, .playlist-wrap, .oferta-topo, .date-line"));
+    surge=surge.concat([].slice.call(sec.querySelectorAll(".reading-content > p")).slice(0,6));
+    surge.forEach(function(el){el.classList.add("surge")});
+  }
+  var hd=document.querySelector("header"); function mede(){ if(hd) document.documentElement.style.setProperty("--topo-h", hd.offsetHeight+"px"); } mede(); addEventListener("resize",mede);
+  function cl(v){return v<0?0:v>1?1:v}
+  var pend=false;
+  function pinta(){
+    pend=false;
+    var vh=innerHeight, h=Math.max(topo.offsetHeight,1);
+    var p=cl(scrollY/(innerHeight*0.7));
+    var e=p*p*(3-2*p);
+    if(img) img.style.transform="scale("+(1+e*0.45).toFixed(4)+")";
+    if(esc){ esc.style.opacity=cl(p*1.6).toFixed(3); esc.style.setProperty("--fim", cl((p-0.6)/0.4).toFixed(3)); }
+    txt.forEach(function(el){ el.style.opacity=(1-cl(p*1.8)).toFixed(3); el.style.transform="translateY("+(-p*60).toFixed(1)+"px)"; });
+    surge.forEach(function(el,i){
+      var t=el.getBoundingClientRect().top;
+      var q=cl((vh*0.98-t)/(vh*0.28));
+      el.style.opacity=q.toFixed(3);
+      el.style.transform="translateY("+((1-q)*26).toFixed(1)+"px)";
+    });
+  }
+  addEventListener("scroll",function(){ if(!pend){pend=true;requestAnimationFrame(pinta);} },{passive:true});
+  addEventListener("resize",pinta);
+  pinta();
+})();
+</script>
+
 </body>
 </html>
