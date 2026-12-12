@@ -472,6 +472,26 @@ header{position:sticky!important;top:0;z-index:50;background:var(--bg-deep);
 .tag,.tropes .tag{font-size:.72rem!important}
 .lang-selector{font-size:.72rem!important}
 .ph-btn,.btn-capsule{font-size:.8rem!important}
+
+/* PREVIA v3 11/12: topo calmo, mockup do livro + uma frase; e-mail so depois do capitulo */
+#capa-topo .ph-premissa,#capa-topo #ph-pedido{display:none!important}
+.topo-frase{font-family:var(--font-reading)!important;font-style:italic;text-transform:none!important;font-variant:normal!important;
+  font-size:clamp(1.25rem,5.4vw,1.7rem)!important;letter-spacing:.2px;color:var(--text-main);margin:18px 0 10px!important}
+@media (max-width:959px){
+ #capa-topo{position:relative;overflow:hidden;justify-content:flex-start!important;padding-top:56px!important;min-height:calc(100svh - 64px)}
+ #capa-topo .topo-mockup{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% bottom;z-index:0}
+ #capa-topo>*:not(.topo-mockup),#capa-topo .ph-porta>*{position:relative;z-index:1}
+ #capa-topo .ph-ler{margin-top:auto;margin-bottom:22px;background:rgba(1,2,4,.55);padding:6px 14px;border-radius:40px}
+}
+@media (min-width:960px){
+ #capa-topo{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;align-content:center;
+   max-width:1180px;margin:0 auto;padding:0 32px!important;min-height:calc(100svh - 64px);column-gap:24px}
+ #capa-topo .topo-mockup{grid-column:2;grid-row:1 / span 4;justify-self:end;height:min(84svh,780px);width:auto;
+   -webkit-mask-image:linear-gradient(to right,transparent 0,#000 28%);mask-image:linear-gradient(to right,transparent 0,#000 28%)}
+ #capa-topo>.capa-mv,#capa-topo .ph-porta>*{grid-column:1;justify-self:start;text-align:left;margin-left:0!important;margin-right:0!important}
+ #capa-topo .capa-mv{max-width:480px}
+ .topo-frase{font-size:1.9rem!important}
+}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TM5SB21FBH"></script>
@@ -549,8 +569,8 @@ header{position:sticky!important;top:0;z-index:50;background:var(--bg-deep);
             </button>
         </header>
 
-        <section id="capa-topo" aria-label="Where the Ocean Ends"><div class="capa-mv"><img class="capa-real capa-titulo" src="../assets/titulo-en.webp" alt="Where the Ocean Ends" width="1650" height="596" fetchpriority="high"></div><div class="ph-porta" style="display:contents">
-            <p class="ph-gancho">It was supposed to be one night.</p>
+        <section id="capa-topo" aria-label="Where the Ocean Ends"><img class="topo-mockup" src="../assets/mockup-livro.webp" alt="Where the Ocean Ends, the paperback" width="780" height="1162"><div class="capa-mv"><img class="capa-real capa-titulo" src="../assets/titulo-en.webp" alt="Where the Ocean Ends" width="1650" height="596" fetchpriority="high"></div><div class="ph-porta" style="display:contents">
+            <p class="ph-gancho topo-frase">&ldquo;I didn&rsquo;t know I was lost.&rdquo;</p>
             <div class="ph-premissa"><p>An award-winning actor and a French heiress turned rock star, involved in secret and unable to stop.</p><p>With the whole world watching, neither of them is ready to be seen.</p></div>
             <div class="ph-caixa" id="ph-pedido">
                 <p class="ph-oferta">The first two chapters, yours to read now.</p>
