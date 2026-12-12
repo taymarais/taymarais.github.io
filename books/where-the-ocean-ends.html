@@ -508,6 +508,18 @@ header{position:sticky!important;top:0;z-index:50;background:var(--bg-deep);
  #reading-section{margin-top:65svh;position:relative;z-index:4;background:#010204;box-shadow:0 -50px 60px 10px #010204,0 0 0 100vmax #010204;clip-path:inset(-140px -100vmax 0 -100vmax)}
 }
 @media (prefers-reduced-motion:reduce){.topo-escuro{display:none}}
+
+/* PREVIA 12/12: desktop preenchido, texto maior e premissa em duas linhas alinhada com a base do livro */
+@media (min-width:960px){
+ #capa-topo{align-content:end!important;align-items:end!important;padding-bottom:7svh!important;row-gap:0}
+ #capa-topo .topo-mockup{align-self:end!important;height:min(82svh,800px)!important}
+ #capa-topo .capa-mv{max-width:600px!important;width:100%}
+ #capa-topo .capa-mv img{width:100%;height:auto}
+ .topo-frase{font-size:2.5rem!important;margin:26px 0 14px!important}
+ #capa-topo .ph-ler{order:3;font-size:1.05rem!important}
+ #capa-topo .ph-premissa{display:block!important;order:4;margin-top:34px!important;max-width:560px}
+ #capa-topo .ph-premissa p{font-family:var(--font-reading)!important;font-size:1.2rem!important;line-height:1.55;color:var(--text-muted);margin:0 0 4px!important;text-align:left}
+}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TM5SB21FBH"></script>
@@ -899,7 +911,7 @@ header{position:sticky!important;top:0;z-index:50;background:var(--bg-deep);
   if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var topo=document.getElementById("capa-topo"), img=document.querySelector(".topo-mockup"),
       esc=document.querySelector(".topo-escuro"),
-      txt=[].slice.call(document.querySelectorAll("#capa-topo .topo-frase, #capa-topo .ph-ler"));
+      txt=[].slice.call(document.querySelectorAll("#capa-topo .topo-frase, #capa-topo .ph-ler, #capa-topo .ph-premissa"));
   var sec=document.getElementById("reading-section");
   var surge=[];
   if(sec){
