@@ -522,6 +522,7 @@ html,body{overflow-x:clip}
 /* 12/12: celular no MODO CLARO pintava o texto do capitulo de preto sobre o fundo preto da previa; o capitulo usa as cores do escuro nos dois temas */
 @media (prefers-reduced-motion:no-preference) and (prefers-color-scheme:light){
  #reading-section{--bg-deep:#010204;--surface:#0F1218;--accent:#EDEFF2;--text-main:#EDEFF2;--text-muted:#98A0A9;--fio:237,239,241;color:#EDEFF2}
+ #reading-section.desfoca{opacity:1!important}
 }
 
 /* PREVIA 12/12 v3: desktop de ponta a ponta sem rolar pro lado; titulo menor, frase logo abaixo; foto ate embaixo e ate a borda */
@@ -944,7 +945,7 @@ html,body{overflow-x:clip}
     if(img) img.style.transform="scale("+(1+e*0.45).toFixed(4)+")";
     if(esc){ esc.style.opacity=cl(p*1.6).toFixed(3); esc.style.setProperty("--fim", cl((p-0.6)/0.4).toFixed(3)); }
     /* 12/12: no Safari do iPhone a sombra do topo passava NA FRENTE do capitulo; o topo some quando o capitulo cobre a tela */
-    if(sec){ var st=sec.getBoundingClientRect().top; topo.style.visibility = st < (hd?hd.offsetHeight:56)+4 ? "hidden" : "visible"; if(esc) esc.style.visibility = st < vh*0.5 ? "hidden" : "visible"; }
+    if(sec){ var st=sec.getBoundingClientRect().top; topo.style.visibility = st < (hd?hd.offsetHeight:56)+4 ? "hidden" : "visible"; }
     txt.forEach(function(el){ el.style.opacity=(1-cl(p*1.8)).toFixed(3); el.style.transform="translateY("+(-p*60).toFixed(1)+"px)"; });
     surge.forEach(function(el,i){
       var t=el.getBoundingClientRect().top;
