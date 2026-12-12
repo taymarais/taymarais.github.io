@@ -493,6 +493,16 @@ header{position:sticky!important;top:0;z-index:50;background:var(--bg-deep);
  #capa-topo .capa-mv{max-width:480px}
  .topo-frase{font-size:1.9rem!important}
 }
+
+/* PREVIA motion 11/12: o dedo desce, a camera chega no livro, o escuro fecha, o Adam surge */
+#capa-topo{position:relative;overflow:hidden}
+.topo-mockup{will-change:transform;transform-origin:60% 84%}
+.topo-escuro{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse 70% 55% at 60% 82%,rgba(1,2,4,0) 0,rgba(1,2,4,.55) 55%,#010204 85%)}
+.topo-escuro::after{content:"";position:absolute;inset:0;background:#010204;opacity:var(--fim,0)}
+#capa-topo>.capa-mv,#capa-topo .ph-porta>*{z-index:3}
+.surge{will-change:opacity,transform}
+@media (prefers-reduced-motion:reduce){.topo-escuro{display:none}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TM5SB21FBH"></script>
@@ -570,7 +580,7 @@ header{position:sticky!important;top:0;z-index:50;background:var(--bg-deep);
             </button>
         </header>
 
-        <section id="capa-topo" aria-label="Where the Ocean Ends"><img class="topo-mockup" src="../assets/mockup-livro.webp" alt="Where the Ocean Ends, the paperback" width="780" height="1162"><div class="capa-mv"><img class="capa-real capa-titulo" src="../assets/titulo-en.webp" alt="Where the Ocean Ends" width="1650" height="596" fetchpriority="high"></div><div class="ph-porta" style="display:contents">
+        <section id="capa-topo" aria-label="Where the Ocean Ends"><div class="topo-escuro" aria-hidden="true"></div><img class="topo-mockup" src="../assets/mockup-livro.webp" alt="Where the Ocean Ends, the paperback" width="780" height="1162"><div class="capa-mv"><img class="capa-real capa-titulo" src="../assets/titulo-en.webp" alt="Where the Ocean Ends" width="1650" height="596" fetchpriority="high"></div><div class="ph-porta" style="display:contents">
             <p class="ph-gancho topo-frase">&ldquo;I didn&rsquo;t know I was lost.&rdquo;</p>
             <div class="ph-premissa"><p>An award-winning actor and a French heiress turned rock star, involved in secret and unable to stop.</p><p>With the whole world watching, neither of them is ready to be seen.</p></div>
             <div class="ph-caixa" id="ph-pedido">
@@ -875,6 +885,43 @@ header{position:sticky!important;top:0;z-index:50;background:var(--bg-deep);
                 alert('The tide is too strong. Try again in a moment.');
             });
     });
+})();
+</script>
+
+<script>
+/* PREVIA motion 11/12 */
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var topo=document.getElementById("capa-topo"), img=document.querySelector(".topo-mockup"),
+      esc=document.querySelector(".topo-escuro"),
+      txt=[].slice.call(document.querySelectorAll("#capa-topo .topo-frase, #capa-topo .ph-ler"));
+  var sec=document.getElementById("reading-section");
+  var surge=[];
+  if(sec){
+    surge=[].slice.call(sec.querySelectorAll(".chapter-header, .playlist-wrap, .oferta-topo, .date-line"));
+    surge=surge.concat([].slice.call(sec.querySelectorAll(".reading-content > p")).slice(0,6));
+    surge.forEach(function(el){el.classList.add("surge")});
+  }
+  function cl(v){return v<0?0:v>1?1:v}
+  var pend=false;
+  function pinta(){
+    pend=false;
+    var vh=innerHeight, h=Math.max(topo.offsetHeight,1);
+    var p=cl(scrollY/(h*0.9));
+    var e=p*p*(3-2*p);
+    if(img) img.style.transform="scale("+(1+e*0.45).toFixed(4)+")";
+    if(esc){ esc.style.opacity=cl(p*1.6).toFixed(3); esc.style.setProperty("--fim", cl((p-0.6)/0.4).toFixed(3)); }
+    txt.forEach(function(el){ el.style.opacity=(1-cl(p*1.8)).toFixed(3); el.style.transform="translateY("+(-p*60).toFixed(1)+"px)"; });
+    surge.forEach(function(el,i){
+      var t=el.getBoundingClientRect().top;
+      var q=cl((vh*0.98-t)/(vh*0.28));
+      el.style.opacity=q.toFixed(3);
+      el.style.transform="translateY("+((1-q)*26).toFixed(1)+"px)";
+    });
+  }
+  addEventListener("scroll",function(){ if(!pend){pend=true;requestAnimationFrame(pinta);} },{passive:true});
+  addEventListener("resize",pinta);
+  pinta();
 })();
 </script>
 </body>
