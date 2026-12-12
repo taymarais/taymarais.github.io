@@ -837,7 +837,7 @@ html,body{overflow-x:clip}
 
   /* a barra da oferta: entra quando a leitura comeca, sai quando a caixa de
      verdade aparece. Nunca as duas ao mesmo tempo pedindo a mesma coisa. */
-  (function(){
+  document.addEventListener('DOMContentLoaded',function(){
     var barra = document.querySelector('.barra-oferta');
     var pedido = document.getElementById('pedido');
     var leitura = document.getElementById('reading-section');
@@ -850,10 +850,10 @@ html,body{overflow-x:clip}
     new IntersectionObserver(function(es){
       es.forEach(function(e){ chegou = e.isIntersecting; pinta(); });
     }, {threshold:0.12}).observe(pedido);
-  })();
+  });
 </script>
 
-<div class="barra-oferta"><span>Two chapters, free</span><a href="#pedido">Get the ebook</a></div>
+<div class="barra-oferta"><span>Out January 14</span><a href="https://www.amazon.com/dp/B0HVVGYGK8?utm_source=site&amp;utm_medium=barra&amp;utm_campaign=prevenda_l1_en" target="_blank" rel="noopener">Preorder on Amazon</a></div>
     <script>
         /* O BOTAO VIRA NUMERO (10/10/2026, pedido dela: "tem como saber quem clica no bt pelo menos?").
            Conta no Google Analytics o clique no botao do pedido, o pedido que chegou e, na /beta, quem
