@@ -518,19 +518,19 @@ header{position:sticky!important;top:0;z-index:50;background:var(--bg-deep);
 }
 @media (prefers-reduced-motion:reduce){.topo-escuro{display:none}}
 
-/* PREVIA 12/12 v2: desktop de ponta a ponta; titulo em cima, frase e link embaixo na base do livro; foto ate a borda direita */
+/* PREVIA 12/12 v3: desktop de ponta a ponta sem rolar pro lado; titulo menor, frase logo abaixo; foto ate embaixo e ate a borda */
 @media (min-width:960px){
+ html,body{overflow-x:clip!important}
  #capa-topo{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;
-   grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:1fr auto auto!important;
-   align-content:stretch!important;align-items:start!important;padding:5svh 0 7svh 7vw!important;column-gap:0!important;row-gap:0!important;
-   height:calc(100svh - var(--topo-h,64px))!important;min-height:520px!important}
- #capa-topo .topo-mockup{grid-column:2!important;grid-row:1 / -1!important;align-self:stretch!important;justify-self:stretch!important;
-   width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;object-fit:cover;object-position:60% bottom;margin:-5svh 0 -7svh!important;
-   -webkit-mask-image:linear-gradient(to right,transparent 0,#000 32%)!important;mask-image:linear-gradient(to right,transparent 0,#000 32%)!important}
- #capa-topo .capa-mv{grid-row:1!important;align-self:start!important;max-width:600px!important;width:100%}
+   display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;
+   padding:0 52% 4svh 7vw!important;height:calc(100svh - var(--topo-h,64px))!important;min-height:520px!important}
+ #capa-topo .topo-mockup{position:absolute!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
+   width:52%!important;height:100%!important;max-height:none!important;margin:0!important;object-fit:cover;object-position:60% bottom;
+   -webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%)!important;mask-image:linear-gradient(to right,transparent 0,#000 30%)!important}
+ #capa-topo .capa-mv{max-width:470px!important;width:100%;margin:0!important}
  #capa-topo .capa-mv img{width:100%;height:auto}
- #capa-topo .topo-frase{grid-row:2!important;font-size:2.5rem!important;margin:0 0 14px!important}
- #capa-topo .ph-ler{grid-row:3!important;font-size:1.05rem!important;margin:0!important}
+ #capa-topo .topo-frase{font-size:2.1rem!important;margin:30px 0 12px!important}
+ #capa-topo .ph-ler{font-size:1rem!important;margin:0!important}
  #capa-topo .ph-premissa{display:none!important}
 }
 </style>
