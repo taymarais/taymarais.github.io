@@ -509,6 +509,10 @@ html,body{overflow-x:clip}
  #reading-section{margin-top:65svh;position:relative;z-index:4;transform:translateZ(0);-webkit-transform:translateZ(0);background:#010204;box-shadow:0 -50px 60px 10px #010204,0 0 0 100vmax #010204;clip-path:inset(-140px -100vmax 0 -100vmax)}
 }
 @media (prefers-reduced-motion:reduce){.topo-escuro{display:none}}
+/* 12/12: celular no MODO CLARO pintava o texto do capitulo de preto sobre o fundo preto da previa; o capitulo usa as cores do escuro nos dois temas */
+@media (prefers-reduced-motion:no-preference) and (prefers-color-scheme:light){
+ #reading-section{--bg-deep:#010204;--surface:#0F1218;--accent:#EDEFF2;--text-main:#EDEFF2;--text-muted:#98A0A9;--fio:237,239,241;color:#EDEFF2}
+}
 
 /* PREVIA 12/12 v3: desktop de ponta a ponta sem rolar pro lado; titulo menor, frase logo abaixo; foto ate embaixo e ate a borda */
 @media (min-width:960px) and (orientation:landscape){
@@ -919,9 +923,7 @@ html,body{overflow-x:clip}
       txt=[].slice.call(document.querySelectorAll("#capa-topo .topo-frase, #capa-topo .ph-ler, #capa-topo .ph-premissa"));
   var sec=document.getElementById("reading-section");
   var surge=[];
-  /* 12/12: no celular (iPhone, Safari, Chrome e Instagram) o texto ficava preso apagado; no toque o capitulo ja nasce aceso */
-  var toque=matchMedia("(hover: none)").matches;
-  if(sec && !toque){
+  if(sec){
     surge=[].slice.call(sec.querySelectorAll(".chapter-header, .playlist-wrap, .oferta-topo, .date-line"));
     surge=surge.concat([].slice.call(sec.querySelectorAll(".reading-content > p")).slice(0,6));
     surge.forEach(function(el){el.classList.add("surge")});
