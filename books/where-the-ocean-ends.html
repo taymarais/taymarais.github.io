@@ -481,13 +481,13 @@ header{position:sticky!important;top:0;z-index:50;background:var(--bg-deep);
  #capa-topo{position:relative;overflow:hidden;justify-content:flex-start!important;padding-top:56px!important;min-height:calc(100svh - 64px)}
  #capa-topo .topo-mockup{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% bottom;z-index:0}
  #capa-topo>*:not(.topo-mockup),#capa-topo .ph-porta>*{position:relative;z-index:1}
- #capa-topo .ph-ler{margin-top:auto;margin-bottom:22px;background:rgba(1,2,4,.55);padding:6px 14px;border-radius:40px}
+ #capa-topo .ph-ler{margin-top:6px}
 }
 @media (min-width:960px){
  #capa-topo{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;align-content:center;
    max-width:1180px;margin:0 auto;padding:0 32px!important;min-height:calc(100svh - 64px);column-gap:24px}
  #capa-topo .topo-mockup{grid-column:2;grid-row:1 / span 4;justify-self:end;height:min(84svh,780px);width:auto;
-   -webkit-mask-image:linear-gradient(to right,transparent 0,#000 28%);mask-image:linear-gradient(to right,transparent 0,#000 28%)}
+   -webkit-mask-image:linear-gradient(to right,transparent 0,#000 28%,#000 82%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 28%,#000 82%,transparent 100%)}
  #capa-topo>.capa-mv,#capa-topo .ph-porta>*{grid-column:1;justify-self:start;text-align:left;margin-left:0!important;margin-right:0!important}
  #capa-topo .capa-mv{max-width:480px}
  .topo-frase{font-size:1.9rem!important}
