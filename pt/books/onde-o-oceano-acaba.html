@@ -923,7 +923,9 @@ html,body{overflow-x:clip}
       txt=[].slice.call(document.querySelectorAll("#capa-topo .topo-frase, #capa-topo .ph-ler, #capa-topo .ph-premissa"));
   var sec=document.getElementById("reading-section");
   var surge=[];
-  if(sec){
+  /* 12/12: no celular (iPhone, Safari, Chrome e Instagram) o texto ficava preso apagado; no toque o capitulo ja nasce aceso */
+  var toque=matchMedia("(hover: none)").matches;
+  if(sec && !toque){
     surge=[].slice.call(sec.querySelectorAll(".chapter-header, .playlist-wrap, .oferta-topo, .date-line"));
     surge=surge.concat([].slice.call(sec.querySelectorAll(".reading-content > p")).slice(0,6));
     surge.forEach(function(el){el.classList.add("surge")});
