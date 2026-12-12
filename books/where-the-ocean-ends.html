@@ -504,7 +504,7 @@ header{position:sticky!important;top:0;z-index:50;background:var(--bg-deep);
 .surge{will-change:opacity,transform}
 @media (prefers-reduced-motion:no-preference){
  #capa-topo{position:sticky!important;top:var(--topo-h,56px);z-index:1}
- #reading-section{position:relative;z-index:4;background:#010204;box-shadow:0 -50px 60px 10px #010204,0 0 0 100vmax #010204;clip-path:inset(-140px -100vmax 0 -100vmax)}
+ #reading-section{margin-top:65svh;position:relative;z-index:4;background:#010204;box-shadow:0 -50px 60px 10px #010204,0 0 0 100vmax #010204;clip-path:inset(-140px -100vmax 0 -100vmax)}
 }
 @media (prefers-reduced-motion:reduce){.topo-escuro{display:none}}
 </style>
@@ -912,7 +912,7 @@ header{position:sticky!important;top:0;z-index:50;background:var(--bg-deep);
   function pinta(){
     pend=false;
     var vh=innerHeight, h=Math.max(topo.offsetHeight,1);
-    var p=cl(scrollY/(h*0.85));
+    var p=cl(scrollY/(innerHeight*0.7));
     var e=p*p*(3-2*p);
     if(img) img.style.transform="scale("+(1+e*0.45).toFixed(4)+")";
     if(esc){ esc.style.opacity=cl(p*1.6).toFixed(3); esc.style.setProperty("--fim", cl((p-0.6)/0.4).toFixed(3)); }
