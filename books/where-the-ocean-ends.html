@@ -477,14 +477,14 @@ header{position:sticky!important;top:0;z-index:50;background:var(--bg-deep);
 #capa-topo .ph-premissa,#capa-topo #ph-pedido{display:none!important}
 .topo-frase{font-family:var(--font-reading)!important;font-style:italic;text-transform:none!important;font-variant:normal!important;
   font-size:clamp(1.25rem,5.4vw,1.7rem)!important;letter-spacing:.2px;color:var(--text-main);margin:18px 0 10px!important}
-@media (max-width:959px){
+@media (max-width:959px),(orientation:portrait){
  #capa-topo{position:relative;overflow:hidden;justify-content:flex-start!important;padding-top:56px!important;min-height:calc(100svh - 64px)}
  #capa-topo{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;border:0!important}
  #capa-topo .topo-mockup{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% bottom;z-index:0}
  #capa-topo>*:not(.topo-mockup),#capa-topo .ph-porta>*{position:relative;z-index:1}
  #capa-topo .ph-ler{margin-top:6px}
 }
-@media (min-width:960px){
+@media (min-width:960px) and (orientation:landscape){
  #capa-topo{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;align-content:center;
    max-width:1180px;margin:0 auto;padding:0 32px!important;min-height:calc(100svh - 64px);column-gap:24px}
  #capa-topo .topo-mockup{grid-column:2;grid-row:1 / span 4;justify-self:end;height:min(84svh,780px);width:auto;
@@ -510,7 +510,7 @@ header{position:sticky!important;top:0;z-index:50;background:var(--bg-deep);
 @media (prefers-reduced-motion:reduce){.topo-escuro{display:none}}
 
 /* PREVIA 12/12 v3: desktop de ponta a ponta sem rolar pro lado; titulo menor, frase logo abaixo; foto ate embaixo e ate a borda */
-@media (min-width:960px){
+@media (min-width:960px) and (orientation:landscape){
  html,body{overflow-x:clip!important}
  #capa-topo{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;
    display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;
