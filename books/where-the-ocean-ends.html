@@ -465,33 +465,13 @@ header{position:sticky!important;top:0;z-index:50;background:var(--bg-deep);
 /* PREVIA 11/12: escala de tamanhos em 5 degraus */
 .book-info h1{font-size:clamp(2.2rem,9vw,3.2rem)!important;line-height:1.05}
 .data-lanc{font-family:var(--font-ui);font-size:.875rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin:6px 0 18px}
-.capture-hero h2,#sobre-a-autora h2{font-size:clamp(1.3rem,5vw,1.6rem)!important}
+.ph-gancho,.capture-hero h2,#sobre-a-autora h2{font-size:clamp(1.3rem,5vw,1.6rem)!important}
 .synopsis,.reading-content{font-size:1.15rem!important}
 #capa-topo .ph-premissa p,#capa-topo .ph-oferta,.capture-hero .offer,.date-line,.ph-ler,#capa-topo .ph-miuda{font-size:.95rem!important}
 .capture-hero .fineprint,.author-note,#pedido .author-note,.rodape p,.rodape a,.btn-social{font-size:.8rem!important}
 .tag,.tropes .tag{font-size:.72rem!important}
 .lang-selector{font-size:.72rem!important}
 .ph-btn,.btn-capsule{font-size:.8rem!important}
-
-/* PREVIA v2 11/12: topo em duas colunas no computador; sinopse sem parede */
-.capa-livro{display:none}
-@media (min-width:960px){
- #capa-topo{display:grid!important;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);column-gap:72px;align-items:center;align-content:center;
-   max-width:1080px;margin:0 auto;padding:48px 32px!important;min-height:calc(100svh - 64px)}
- #capa-topo .capa-livro{display:block;grid-column:1;grid-row:1 / span 6;width:100%;max-height:76svh;object-fit:contain;
-   border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(var(--fio),.08)}
- #capa-topo>.capa-mv,#capa-topo .ph-porta>*{grid-column:2;text-align:left;margin-left:0!important;margin-right:0!important;justify-self:start}
- #capa-topo .capa-mv{max-width:440px}
- #capa-topo .ph-premissa p{text-align:left}
- #capa-topo .ph-caixa{width:100%;max-width:440px}
- #capa-topo .ph-caixa,#capa-topo .ph-caixa p{text-align:left}
-}
-.sinopse-par{display:grid;gap:28px;text-align:left!important}
-.sinopse-par p{text-align:left!important;hyphens:none;margin:0}
-.sin-pov{border-left:1px solid rgba(var(--fio),.25);padding-left:18px}
-.sin-nome{display:block;font-family:var(--font-heading);font-weight:700;font-size:1.3rem;letter-spacing:4px;text-transform:uppercase;color:var(--text-main);margin-bottom:8px}
-.sin-fecho{font-style:italic;color:var(--text-main)!important;text-align:center!important;font-size:1.25rem!important;line-height:1.6!important;max-width:620px;margin:8px auto 0!important}
-@media (min-width:860px){.sinopse-par{grid-template-columns:1fr 1fr;column-gap:48px}.sin-fecho{grid-column:1 / -1}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TM5SB21FBH"></script>
@@ -569,7 +549,7 @@ header{position:sticky!important;top:0;z-index:50;background:var(--bg-deep);
             </button>
         </header>
 
-        <section id="capa-topo" aria-label="Where the Ocean Ends"><img class="capa-livro" src="../assets/cover.webp" alt="" width="1650" height="2550" aria-hidden="true"><div class="capa-mv"><img class="capa-real capa-titulo" src="../assets/titulo-en.webp" alt="Where the Ocean Ends" width="1650" height="596" fetchpriority="high"></div><div class="ph-porta" style="display:contents">
+        <section id="capa-topo" aria-label="Where the Ocean Ends"><div class="capa-mv"><img class="capa-real capa-titulo" src="../assets/titulo-en.webp" alt="Where the Ocean Ends" width="1650" height="596" fetchpriority="high"></div><div class="ph-porta" style="display:contents">
             <p class="ph-gancho">It was supposed to be one night.</p>
             <div class="ph-premissa"><p>An award-winning actor and a French heiress turned rock star, involved in secret and unable to stop.</p><p>With the whole world watching, neither of them is ready to be seen.</p></div>
             <div class="ph-caixa" id="ph-pedido">
@@ -648,11 +628,11 @@ header{position:sticky!important;top:0;z-index:50;background:var(--bg-deep);
 
                 
 
-                <div class="synopsis sinopse-par">
-<div class="sin-pov"><span class="sin-nome">Adam</span><p>Adam Walker has the world at his feet, an award-winning career, and a deafening void in his chest. After a devastating divorce that plastered his personal life across every tabloid cover, the Hollywood star flees into the shadows of Los Angeles in search of anonymity. He wanted to disappear. He just didn't expect to find her.</p></div>
-<div class="sin-pov"><span class="sin-nome">Madeleine</span><p>She is France's "L'Ange Blond". Madeleine Bennett, a prodigy heiress living under the constant, suffocating surveillance of a world that idolizes her but never protected her. With a history of abuse and control, Madeleine hides behind a shield of sharp sarcasm.</p></div>
-<p class="sin-fecho">What begins as an undeniable physical attraction on her birthday night turns into a dangerous agreement: an escape with no tomorrows. But as the flashing lights of Hollywood pale before the raw honesty of their desire, Adam and Madeleine realize they can no longer pretend.</p>
-</div>
+                <div class="synopsis">
+                    <p>Adam Walker has the world at his feet, an award-winning career, and a deafening void in his chest. After a devastating divorce that plastered his personal life across every tabloid cover, the Hollywood star flees into the shadows of Los Angeles in search of anonymity. He wanted to disappear. He just didn't expect to find her.</p>
+                    <p>She is France's "L'Ange Blond". Madeleine Bennett, a prodigy heiress living under the constant, suffocating surveillance of a world that idolizes her but never protected her. With a history of abuse and control, Madeleine hides behind a shield of sharp sarcasm.</p>
+                    <p>What begins as an undeniable physical attraction on her birthday night turns into a dangerous agreement: an escape with no tomorrows. But as the flashing lights of Hollywood pale before the raw honesty of their desire, Adam and Madeleine realize they can no longer pretend.</p>
+                </div>
                 
                 
 
