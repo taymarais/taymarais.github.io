@@ -470,36 +470,45 @@ html,body{overflow-x:clip}
 :root{color-scheme:dark}
 html{background:#010204}
 #reading-section .reading-content{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 260px),transparent 100%);mask-image:linear-gradient(to bottom,#000 calc(100% - 260px),transparent 100%)}
-/* 21/12/2026: do blur ate a bio, um eixo so (centro) e uma escala so: titulo 40, chamada 28, leitura 18, apoio 15, rotulo 13.
-   Antes metade ficava a esquerda e metade no centro, com 51px do lado de 13px. O topo e a bio nao mudam. */
+/* 21/12/2026 (ela): titulo e sinopse sao UMA coisa so. Mesma margem esquerda, a sinopse logo abaixo do titulo,
+   branca e maior; selos, botao e frase da leitora vem depois dela. As notas ficam onde estao, em duas colunas
+   na largura da caixa. O topo e a bio nao mudam. */
 #pedido{padding-bottom:0}
 #pedido .capture-hero h2{font-size:clamp(1.45rem,5.6vw,1.75rem)!important;margin-bottom:14px}
 #pedido .capture-hero .offer{font-size:1.06rem!important;line-height:1.6;margin-bottom:26px}
 #pedido input[type="email"]{font-size:1rem;padding:14px 20px}
 #pedido .btn-capsule{font-family:var(--font-ui);width:100%}
 #pedido .capture-hero .fineprint{font-size:.875rem!important;max-width:none;margin-top:18px;opacity:1}
-#pedido p.author-note{font-size:.94rem!important;max-width:600px;margin-top:44px;text-wrap:pretty}
-#pedido p.author-note + p.author-note{margin-top:0}
-#pedido p.author-note + p.author-note::before{margin:20px 0}
-#book-hero{padding:clamp(72px,12vh,110px) 0 clamp(56px,9vh,84px);text-align:center}
-#book-hero .book-info h1{font-size:clamp(2rem,8.4vw,2.5rem)!important;line-height:1.12;margin:0 0 14px!important;text-wrap:balance}
+#pedido{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;max-width:750px;margin:0 auto}
+#pedido .capture-hero{grid-column:1/-1;width:100%;margin-bottom:0}
+#pedido p.author-note,#pedido p.author-note + p.author-note{font-size:.94rem!important;line-height:1.65;max-width:none;
+  margin:36px 0 0;padding:18px 0 0;border-top:1px solid rgba(var(--fio),.20);text-align:left;text-wrap:pretty}
+#pedido p.author-note + p.author-note::before{content:none}
+#book-hero{padding:clamp(80px,13vh,120px) 0 clamp(56px,9vh,84px);text-align:left}
+#book-hero .book-info h1{font-size:clamp(2rem,8.4vw,2.75rem)!important;line-height:1.12;margin:0 0 12px!important;text-wrap:balance}
 #book-hero .data-lanc{font-size:.875rem;margin:0 0 30px}
-#book-hero .tropes{display:flex!important;flex-wrap:wrap;justify-content:center;gap:10px;max-width:750px;margin:0 auto 40px}
+#book-hero .synopsis{font-size:1.22rem!important;line-height:1.75!important;color:var(--text-main);margin:0 0 40px}
+#book-hero .tropes{display:flex!important;flex-wrap:wrap;justify-content:flex-start;gap:10px;max-width:none;margin:0 0 36px}
 #book-hero .tropes .tag{font-size:.8125rem!important;letter-spacing:.8px;padding:9px 18px;white-space:nowrap}
-#book-hero .pre-venda{margin:0}
-#book-hero .pre-venda .btn-capsule{font-size:.875rem!important;width:auto;min-width:min(100%,320px)}
-#book-hero .goodreads{margin:20px 0 0}
+#book-hero .pre-venda{display:inline-block;margin:0 28px 0 0}
+#book-hero .pre-venda .btn-capsule{font-size:.875rem!important;width:auto}
+#book-hero .goodreads{display:inline-block;margin:0}
 #book-hero .goodreads a{font-size:.8125rem}
-#book-hero .prova-leitora{font-size:1.25rem;line-height:1.55;max-width:560px;margin:56px auto;text-wrap:balance}
-#book-hero .prova-leitora cite{font-size:.8125rem;margin-top:14px}
-#book-hero .synopsis{font-size:1.125rem!important;margin:0}
+#book-hero .prova-leitora{font-size:1.25rem;line-height:1.55;max-width:none;margin:52px 0 0;text-align:left;text-wrap:balance}
+#book-hero .prova-leitora cite{font-size:.8125rem;margin-top:12px}
+@media (max-width:700px){
+  #pedido{grid-template-columns:minmax(0,1fr)}
+  #pedido p.author-note + p.author-note{margin-top:22px}
+}
 @media (max-width:560px){
-  #book-hero .data-lanc{letter-spacing:.8px;text-wrap:balance}
+  #book-hero .data-lanc{letter-spacing:.8px}
+  #book-hero .synopsis{font-size:1.15rem!important;text-align:left;hyphens:manual;-webkit-hyphens:manual}
   #book-hero .tropes{gap:8px}
   #book-hero .tropes .tag{font-size:.75rem!important;letter-spacing:.3px;padding:8px 11px}
-  #book-hero .pre-venda .btn-capsule{width:100%}
-  #book-hero .prova-leitora{font-size:1.15rem;margin:46px auto}
-  #book-hero .synopsis{text-align:left;hyphens:manual;-webkit-hyphens:manual}
+  #book-hero .pre-venda{display:block;margin:0}
+  #book-hero .pre-venda .btn-capsule{width:100%;text-align:center}
+  #book-hero .goodreads{display:block;margin:20px 0 0;text-align:center}
+  #book-hero .prova-leitora{font-size:1.15rem;margin-top:44px}
 }
 </style>
 <!-- Google tag (gtag.js) -->
@@ -653,16 +662,18 @@ html{background:#010204}
         <section class="book-hero" id="book-hero">
             
             <div class="book-info">
-                <h1>WHERE THE OCEAN ENDS</h1><p class="data-lanc">Out January 14, 2027</p><div class="meta-tags tropes"><span class="tag">Celebrity Romance</span><span class="tag">Secret Relationship</span><span class="tag">Dual POV Dynamic</span><span class="tag">He Falls First</span><span class="tag">Series Starter (HFN)</span></div><p class="pre-venda"><a class="btn-capsule" href="https://www.amazon.com/dp/B0HVVGYGK8?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=prevenda_l1_en" target="_blank" rel="noopener">Preorder on Amazon</a></p><p class="goodreads"><a href="https://www.goodreads.com/book/show/269117388" target="_blank" rel="noopener">Want to Read on Goodreads</a></p><blockquote class="prova-leitora">&ldquo;Absolutely loved this book! For me it was fast-paced, and completely drew me in.&rdquo;<cite>Clo, early reader</cite></blockquote>
-                
-
-                
-
+                <h1>WHERE THE OCEAN ENDS</h1><p class="data-lanc">Out January 14, 2027</p>
                 <div class="synopsis">
                     <p>Adam Walker has the world at his feet, an award-winning career, and a deafening void in his chest. After a devastating divorce that plastered his personal life across every tabloid cover, the Hollywood star flees into the shadows of Los Angeles in search of anonymity. He wanted to disappear. He just didn't expect to find her.</p>
                     <p>She is France's "L'Ange Blond". Madeleine Bennett, a prodigy heiress living under the constant, suffocating surveillance of a world that idolizes her but never protected her. With a history of abuse and control, Madeleine hides behind a shield of sharp sarcasm.</p>
                     <p>What begins as an undeniable physical attraction on her birthday night turns into a dangerous agreement: an escape with no tomorrows. But as the flashing lights of Hollywood pale before the raw honesty of their desire, Adam and Madeleine realize they can no longer pretend.</p>
                 </div>
+                <div class="meta-tags tropes"><span class="tag">Celebrity Romance</span><span class="tag">Secret Relationship</span><span class="tag">Dual POV Dynamic</span><span class="tag">He Falls First</span><span class="tag">Series Starter (HFN)</span></div><p class="pre-venda"><a class="btn-capsule" href="https://www.amazon.com/dp/B0HVVGYGK8?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=prevenda_l1_en" target="_blank" rel="noopener">Preorder on Amazon</a></p><p class="goodreads"><a href="https://www.goodreads.com/book/show/269117388" target="_blank" rel="noopener">Want to Read on Goodreads</a></p><blockquote class="prova-leitora">&ldquo;Absolutely loved this book! For me it was fast-paced, and completely drew me in.&rdquo;<cite>Clo, early reader</cite></blockquote>
+                
+
+                
+
+                
                 
                 
 
