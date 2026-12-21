@@ -478,6 +478,37 @@ html,body{overflow-x:clip}
 :root{color-scheme:dark}
 html{background:#010204}
 #reading-section .reading-content{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 260px),transparent 100%);mask-image:linear-gradient(to bottom,#000 calc(100% - 260px),transparent 100%)}
+/* 21/12/2026: do blur ate a bio, um eixo so (centro) e uma escala so: titulo 40, chamada 28, leitura 18, apoio 15, rotulo 13.
+   Antes metade ficava a esquerda e metade no centro, com 51px do lado de 13px. O topo e a bio nao mudam. */
+#pedido{padding-bottom:0}
+#pedido .capture-hero h2{font-size:clamp(1.45rem,5.6vw,1.75rem)!important;margin-bottom:14px}
+#pedido .capture-hero .offer{font-size:1.06rem!important;line-height:1.6;margin-bottom:26px}
+#pedido input[type="email"]{font-size:1rem;padding:14px 20px}
+#pedido .btn-capsule{font-family:var(--font-ui);width:100%}
+#pedido .capture-hero .fineprint{font-size:.875rem!important;max-width:none;margin-top:18px;opacity:1}
+#pedido p.author-note{font-size:.94rem!important;max-width:600px;margin-top:44px;text-wrap:pretty}
+#pedido p.author-note + p.author-note{margin-top:0}
+#pedido p.author-note + p.author-note::before{margin:20px 0}
+#book-hero{padding:clamp(72px,12vh,110px) 0 clamp(56px,9vh,84px);text-align:center}
+#book-hero .book-info h1{font-size:clamp(2rem,8.4vw,2.5rem)!important;line-height:1.12;margin:0 0 14px!important;text-wrap:balance}
+#book-hero .data-lanc{font-size:.875rem;margin:0 0 30px}
+#book-hero .tropes{display:flex!important;flex-wrap:wrap;justify-content:center;gap:10px;max-width:750px;margin:0 auto 40px}
+#book-hero .tropes .tag{font-size:.8125rem!important;letter-spacing:.8px;padding:9px 18px;white-space:nowrap}
+#book-hero .pre-venda{margin:0}
+#book-hero .pre-venda .btn-capsule{font-size:.875rem!important;width:auto;min-width:min(100%,320px)}
+#book-hero .goodreads{margin:20px 0 0}
+#book-hero .goodreads a{font-size:.8125rem}
+#book-hero .prova-leitora{font-size:1.25rem;line-height:1.55;max-width:560px;margin:56px auto;text-wrap:balance}
+#book-hero .prova-leitora cite{font-size:.8125rem;margin-top:14px}
+#book-hero .synopsis{font-size:1.125rem!important;margin:0}
+@media (max-width:560px){
+  #book-hero .data-lanc{letter-spacing:.8px;text-wrap:balance}
+  #book-hero .tropes{gap:8px}
+  #book-hero .tropes .tag{font-size:.75rem!important;letter-spacing:.3px;padding:8px 11px}
+  #book-hero .pre-venda .btn-capsule{width:100%}
+  #book-hero .prova-leitora{font-size:1.15rem;margin:46px auto}
+  #book-hero .synopsis{text-align:left;hyphens:manual;-webkit-hyphens:manual}
+}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TM5SB21FBH"></script>
@@ -793,7 +824,7 @@ html{background:#010204}
     }, {threshold:0}).observe(leitura);
     new IntersectionObserver(function(es){
       es.forEach(function(e){ chegou = e.isIntersecting; pinta(); });
-    }, {threshold:0.12}).observe(pedido);
+    }, {rootMargin:'100000px 0px -12% 0px'}).observe(pedido);
   });
 </script>
 
