@@ -1,0 +1,5 @@
+{
+  "nota": "Hora em que o site vira de pre-venda para lancado. EN = meia-noite no Pacifico; PT = meia-noite em Brasilia. Mudou aqui, muda nas 4 paginas: o monta-site-autora.sh recusa se nao bater.",
+  "en": "2027-01-14T08:00:00Z",
+  "pt": "2027-01-14T03:00:00Z"
+}

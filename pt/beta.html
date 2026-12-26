@@ -239,6 +239,16 @@ if(location.hostname==="taymarais.github.io"){location.replace("https://taymarai
   gtag('js', new Date());
   gtag('config', 'G-TM5SB21FBH');
 </script>
+<!-- A VIRADA DO LANCAMENTO: .so-antes some e .so-depois aparece na hora marcada. A data mora no lancamento.json e o
+         monta-site-autora.sh confere se bate com a daqui. Para ver o depois antes da hora: ?simula=2027-01-14T12:00Z -->
+    <script>(function(){var s=/[?&]simula=([^&]+)/.exec(location.search),t=s?Date.parse(decodeURIComponent(s[1])):Date.now();if(t>=Date.parse("2027-01-14T03:00:00Z"))document.documentElement.className+=" lancado";})();</script>
+    <style>html:not(.lancado) .so-depois,html.lancado .so-antes{display:none!important}</style>
+    <style>
+        a.btn.so-depois { display: block; text-align: center; text-decoration: none; }
+        .amostra { font-size: 0.875rem; color: var(--text-main); text-decoration: underline; text-underline-offset: 4px; }
+        #loja { gap: 14px; }
+        #lista-dois { margin-top: 34px; }
+    </style>
 </head>
 <body>
     <main class="porta" id="porta">
@@ -251,7 +261,21 @@ if(location.hostname==="taymarais.github.io"){location.replace("https://taymarai
             <p>Com o mundo inteiro olhando, nenhum dos dois está pronto para ser visto.</p>
         </div>
 
-        <div class="caixa" id="pedido">
+        <div class="caixa so-depois" id="loja">
+            <p class="oferta">Já na Amazon: e-book e Kindle Unlimited.</p>
+            <a class="btn so-depois" href="https://www.amazon.com.br/dp/B0HVTTN7PN?utm_source=site&amp;utm_medium=beta&amp;utm_campaign=lancamento_l1_pt" target="_blank" rel="noopener" data-loja="beta">Ler no Kindle</a>
+            <a class="amostra" href="https://www.amazon.com.br/dp/B0HVTTN7PN?utm_source=site&amp;utm_medium=beta_amostra&amp;utm_campaign=lancamento_l1_pt" target="_blank" rel="noopener" data-loja="beta_amostra">Ler amostra na Amazon</a>
+        </div>
+        <div class="caixa so-depois" id="lista-dois">
+            <p class="oferta">Deixe seu e-mail e eu aviso quando o livro dois estiver pronto.</p>
+            <form class="lista-l2" data-onde="beta-pt" data-ok="Pronto. Eu te escrevo." data-enviando="ENVIANDO..." data-erro="A maré está muito forte. Tenta de novo daqui a pouco.">
+                        <div class="campo">
+                            <input type="email" name="email" placeholder="Seu e-mail" required autocomplete="email" inputmode="email">
+                            <button type="submit" class="btn">Quero saber antes</button>
+                        </div>
+                    </form>
+        </div>
+        <div class="caixa so-antes" id="pedido">
             <p class="oferta">Os dois primeiros capítulos, pra ler agora.</p>
 
             <form id="lead-form" novalidate>
@@ -266,7 +290,7 @@ if(location.hostname==="taymarais.github.io"){location.replace("https://taymarai
             <p class="fineprint">Abre na próxima tela, e uma cópia vai pro seu e-mail.</p>
         </div>
 
-        <div class="caixa" id="entrega">
+        <div class="caixa so-antes" id="entrega">
             <p class="oferta">Prontinho. Abre os dois primeiros capítulos.</p>
             <a class="btn" id="link-entrega" href="/pt/capitulos/">Abrir os capítulos</a>
             <p class="fineprint">O mesmo link foi pro seu e-mail. Se não estiver lá, confere o spam.</p>
@@ -345,5 +369,6 @@ if(location.hostname==="taymarais.github.io"){location.replace("https://taymarai
             window.tmLead = function () { ev('generate_lead'); };
         })();
     </script>
+<script src="/assets/lancamento.js" defer></script>
 </body>
 </html>
