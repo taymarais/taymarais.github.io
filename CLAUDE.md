@@ -43,6 +43,10 @@ assets/                 # Images (WebP) and favicon (PNG)
 
 Every English page has a Portuguese counterpart and vice versa. Cross-language links use the `.lang-selector` pill-style anchor.
 
+## links.html: a pagina da bio (28/12/2026)
+
+`/links` e o link da bio do Instagram @maraistay (aprovada por ela 28/12): capa, Amazon EN, Goodreads, capitulos gratis, trilha e o bloco "Em portugues". UTM `instagram/links`. Em 14/01 trocar "Pre-order" e "Pre-venda" por livro ja lancado.
+
 ## Pinterest — a máquina de pin mora aqui
 
 O site não é só as páginas: ele é também o **servidor de feed** que o Pinterest lê para publicar pin
