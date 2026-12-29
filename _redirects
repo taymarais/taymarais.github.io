@@ -39,3 +39,10 @@
 /trilha                               /pt/trilha                       200
 /soundtrack.html                      /soundtrack                      200
 /pt/trilha.html                       /pt/trilha                       200
+
+# A pagina da bio (29/12/2026): o teclado do celular escreve /Links com maiuscula, e o
+# Pages diferencia; sem isto a leitora cai no 404. /link sozinho tambem vale.
+/Links   /links   302
+/LINKS   /links   302
+/link    /links   302
+/Link    /links   302
