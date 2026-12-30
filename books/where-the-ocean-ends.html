@@ -510,6 +510,18 @@ html{background:#010204}
   #book-hero .goodreads{display:block;margin:20px 0 0;text-align:center}
   #book-hero .prova-leitora{font-size:1.15rem;margin-top:44px}
 }
+/* 30/12/2026 (ela): no topo, a fala da leitora no lugar da frase do livro; saiu de baixo do botao para nao repetir */
+#capa-topo .topo-leitora{white-space:normal;text-wrap:balance;line-height:1.42;max-width:21em;padding:0 22px;font-size:clamp(1.12rem,4.9vw,1.45rem)!important}
+#capa-topo .topo-leitora cite{display:block;margin-top:12px;font-family:var(--font-ui);font-style:normal;font-size:.8125rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-main);opacity:.8}
+@media (max-width:959px),(orientation:portrait){
+ #capa-topo{padding-top:clamp(10px,2.4svh,40px)!important}
+ #capa-topo .topo-leitora{margin:4px 0 0!important}
+ #capa-topo .topo-leitora cite{margin-top:8px}
+ #capa-topo .ph-ler{margin-top:0}
+}
+@media (min-width:960px) and (orientation:landscape){
+ #capa-topo .topo-leitora{padding:0;font-size:clamp(1.35rem,1.85vw,2.2rem)!important}
+}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TM5SB21FBH"></script>
@@ -599,7 +611,7 @@ html{background:#010204}
         </header>
 
         <section id="capa-topo" aria-label="Where the Ocean Ends"><div class="topo-escuro" aria-hidden="true"></div><img class="topo-mockup" src="../assets/mockup-livro.webp" alt="Where the Ocean Ends, the paperback" width="780" height="1162"><div class="capa-mv"><img class="capa-real capa-titulo" src="../assets/titulo-en.webp" alt="Where the Ocean Ends" width="1650" height="596" fetchpriority="high"></div><div class="ph-porta" style="display:contents">
-            <p class="ph-gancho topo-frase">&ldquo;I didn&rsquo;t know I was lost.&rdquo;</p>
+            <blockquote class="ph-gancho topo-frase topo-leitora">&ldquo;Absolutely loved this book! For me it was fast-paced, and completely drew me in.&rdquo;<cite>Clo, early reader</cite></blockquote>
             <div class="ph-premissa"><p>An award-winning actor and a French heiress turned rock star, involved in secret and unable to stop.</p><p>With the whole world watching, neither of them is ready to be seen.</p></div>
             <div class="ph-caixa so-antes" id="ph-pedido">
                 <p class="ph-oferta">The first two chapters, yours to read now.</p>
@@ -686,7 +698,7 @@ html{background:#010204}
                     <p>She is France's "L'Ange Blond". Madeleine Bennett, a prodigy heiress living under the constant, suffocating surveillance of a world that idolizes her but never protected her. With a history of abuse and control, Madeleine hides behind a shield of sharp sarcasm.</p>
                     <p>What begins as an undeniable physical attraction on her birthday night turns into a dangerous agreement: an escape with no tomorrows. But as the flashing lights of Hollywood pale before the raw honesty of their desire, Adam and Madeleine realize they can no longer pretend.</p>
                 </div>
-                <div class="meta-tags tropes"><span class="tag">Celebrity Romance</span><span class="tag">Secret Relationship</span><span class="tag">Dual POV Dynamic</span><span class="tag">He Falls First</span><span class="tag">Series Starter (HFN)</span></div><p class="pre-venda so-antes"><a class="btn-capsule" href="https://www.amazon.com/dp/B0HVVGYGK8?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=prevenda_l1_en" target="_blank" rel="noopener">Preorder on Amazon</a></p><p class="pre-venda so-depois"><a class="btn-capsule" href="https://www.amazon.com/dp/B0HVVGYGK8?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=lancamento_l1_en" target="_blank" rel="noopener" data-loja="botao">Read it on Kindle</a><a class="amostra" href="https://www.amazon.com/dp/B0HVVGYGK8?utm_source=site&amp;utm_medium=botao_amostra&amp;utm_campaign=lancamento_l1_en" target="_blank" rel="noopener" data-loja="botao_amostra">Read a sample on Amazon</a></p><p class="goodreads"><a href="https://www.goodreads.com/book/show/269117388" target="_blank" rel="noopener">Want to Read on Goodreads</a></p><blockquote class="prova-leitora">&ldquo;Absolutely loved this book! For me it was fast-paced, and completely drew me in.&rdquo;<cite>Clo, early reader</cite></blockquote>
+                <div class="meta-tags tropes"><span class="tag">Celebrity Romance</span><span class="tag">Secret Relationship</span><span class="tag">Dual POV Dynamic</span><span class="tag">He Falls First</span><span class="tag">Series Starter (HFN)</span></div><p class="pre-venda so-antes"><a class="btn-capsule" href="https://www.amazon.com/dp/B0HVVGYGK8?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=prevenda_l1_en" target="_blank" rel="noopener">Preorder on Amazon</a></p><p class="pre-venda so-depois"><a class="btn-capsule" href="https://www.amazon.com/dp/B0HVVGYGK8?utm_source=site&amp;utm_medium=botao&amp;utm_campaign=lancamento_l1_en" target="_blank" rel="noopener" data-loja="botao">Read it on Kindle</a><a class="amostra" href="https://www.amazon.com/dp/B0HVVGYGK8?utm_source=site&amp;utm_medium=botao_amostra&amp;utm_campaign=lancamento_l1_en" target="_blank" rel="noopener" data-loja="botao_amostra">Read a sample on Amazon</a></p><p class="goodreads"><a href="https://www.goodreads.com/book/show/269117388" target="_blank" rel="noopener">Want to Read on Goodreads</a></p>
                 
 
                 
