@@ -26,6 +26,14 @@ nav a.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 nav a.main:hover,nav a.main:focus-visible{background:#fff}
 h2{margin:38px 0 14px;font:400 20px/1.2 'Playfair Display SC',serif;letter-spacing:1px;color:var(--ink)}
 .sep{width:48px;height:1px;background:rgba(var(--fio),.25);margin-top:36px}
+.apps{display:flex;justify-content:center;gap:24px}
+.apps a{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:600 13px/1.3 'Montserrat',sans-serif}
+.apps span{display:grid;place-items:center;width:78px;height:78px;border-radius:50%;border:1px solid rgba(var(--fio),.28);transition:border-color .2s,background .2s}
+.apps a:hover span,.apps a:focus-visible span{border-color:var(--ink);background:var(--surface)}
+.apps a:focus-visible{outline:none}
+.apps svg{width:40px;height:40px;display:block}
+.apps .largo{width:54px;height:54px}
+.apps b{font:400 40px/1 'Playfair Display SC',serif}
 footer{margin-top:34px;font:400 13px/1.4 'Montserrat',sans-serif;letter-spacing:1px;color:var(--muted)}
 footer a{color:var(--muted)}
 @media(prefers-reduced-motion:reduce){nav a{transition:none}}
@@ -46,7 +54,6 @@ footer a{color:var(--muted)}
 <p class="hook">They meet on the worst night of their lives.</p>
 <nav>
 <a class="main" href="https://www.amazon.com/dp/B0HVVGYGK8?utm_source=instagram&amp;utm_medium=links&amp;utm_campaign=prevenda_l1_en">Pre-order on Amazon</a>
-<a href="https://www.goodreads.com/book/show/269117388">Add it on Goodreads</a>
 <a href="https://taymarais.com/beta?utm_source=instagram&amp;utm_medium=links&amp;utm_campaign=prevenda_l1_en">Read the first chapters</a>
 <a href="https://taymarais.com/soundtrack?utm_source=instagram&amp;utm_medium=links&amp;utm_campaign=prevenda_l1_en">The soundtrack</a>
 </nav>
@@ -57,6 +64,13 @@ footer a{color:var(--muted)}
 <a href="https://www.goodreads.com/book/show/269104748">Goodreads</a>
 <a href="https://taymarais.com/pt/beta?utm_source=instagram&amp;utm_medium=links&amp;utm_campaign=prevenda_l1_pt">Leia os primeiros capítulos</a>
 </nav>
+<div class="sep"></div>
+<h2>Add it to your TBR</h2>
+<div class="apps">
+<a href="https://www.goodreads.com/book/show/269117388"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.346.026c.422-.083.859.037 1.179.325.346.284.55.705.557 1.153-.023.457-.247.88-.612 1.156l-2.182 1.748a.601.601 0 0 0-.255.43.52.52 0 0 0 .11.424 5.886 5.886 0 0 1 .832 6.58c-1.394 2.79-4.503 3.99-7.501 2.927a.792.792 0 0 0-.499-.01c-.224.07-.303.18-.453.383l-.014.02-.941 1.254s-.792.985.457.935c3.027-.119 3.817-.119 5.439-.01 2.641.18 3.806 1.903 3.806 3.275 0 1.623-1.036 3.383-3.809 3.383a117.46 117.46 0 0 0-5.517-.03c-.31.005-.597.013-.835.02-.228.006-.41.011-.52.011-.712 0-1.648-.186-1.66-1.068-.008-.729.624-1.12 1.11-1.172.43-.045.815.007 1.24.064.252.034.518.07.815.088.185.011.366.025.552.038.53.038 1.102.08 1.926.087.427.005.759.01 1.025.015.695.012.941.016 1.28-.015 1.248-.112 1.832-.61 1.832-1.376 0-.805-.584-1.264-1.698-1.414-1.564-.213-2.33-.163-3.72-.074a87.66 87.66 0 0 1-1.669.095c-.608.029-2.449.026-2.682-1.492-.053-.416-.073-1.116.807-2.325l.75-1.003c.36-.49.582-.898.053-1.559 0 0-.39-.468-.52-.638-1.215-1.587-1.512-4.08-.448-6.114 1.577-3.011 5.4-4.26 8.37-2.581.253.143.438.203.655.163.201-.032.27-.167.363-.344.02-.04.042-.082.067-.126.004-.01.241-.465.535-1.028l.734-1.41a1.493 1.493 0 0 1 1.041-.785ZM9.193 13.243c1.854.903 3.912.208 5.254-2.47 1.352-2.699.827-5.11-1.041-6.023C10.918 3.537 8.81 5.831 8.017 7.41c-1.355 2.698-.717 4.886 1.147 5.818Z"/></svg></span>Goodreads</a>
+<a href="https://fable.co/book/where-the-ocean-ends-a-celebrity-romance-by-tay-marais-B0HVVGYGK8"><span><svg class="largo" viewBox="3.5 2.75 25 25" fill="currentColor" aria-hidden="true"><path d="M11.3373 10.4023L10.0031 11.1942L13.8545 18.0513L15.1887 17.2594L11.3373 10.4023ZM7.10537 14.1729L6.33508 15.5443L13.0057 19.5033L13.776 18.1319L7.10537 14.1729ZM12.9809 19.6064H5.27808V21.1901H12.9809V19.6064ZM26.8477 19.6064H19.1449V21.1901H26.8477V19.6064ZM25.0165 14.1729L18.3458 18.1319L19.1161 19.5033L25.7868 15.5443L25.0165 14.1729ZM20.788 10.4023L16.9365 17.2595L18.2707 18.0513L22.122 11.1942L20.788 10.4023ZM16.8318 9.31323H15.2913V17.2314H16.8318V9.31323Z"/></svg></span>Fable</a>
+<a href="https://margins.app/where-the-ocean-ends/w/fb353c511cae4056926d815e6d9fa90a"><span aria-hidden="true"><b>M</b></span>Margins</a>
+</div>
 <footer><a href="https://taymarais.com/?utm_source=instagram&amp;utm_medium=links&amp;utm_campaign=prevenda_l1_en">taymarais.com</a></footer>
 </main>
 </body>
